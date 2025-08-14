@@ -4,8 +4,8 @@ using System.Collections;
 public class Spawner : MonoBehaviour
 {
     [Header("Camera & Padding")]
-    [SerializeField] Camera cam;          // assign Main Camera in Inspector
-    [SerializeField] float edgePadding = 0.5f; // keep spawns away from the edges
+    [SerializeField] Camera cam;         
+    [SerializeField] float edgePadding = 0.5f; 
 
     [Header("Prefabs")]
     [SerializeField] GameObject coinPrefab;
@@ -48,13 +48,13 @@ public class Spawner : MonoBehaviour
 
     void SpawnOne()
     {
-        // Compute current visible bounds
+        
         float halfH = cam.orthographicSize;
         float halfW = halfH * cam.aspect;
 
         float left  = cam.transform.position.x - halfW + edgePadding;
         float right = cam.transform.position.x + halfW - edgePadding;
-        float topY  = cam.transform.position.y + halfH + 0.5f;   // spawn slightly above top
+        float topY  = cam.transform.position.y + halfH + 0.5f;  
 
         float x = Random.Range(left, right);
         bool spawnBomb = Random.value < bombChance;

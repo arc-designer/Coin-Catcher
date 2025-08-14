@@ -5,14 +5,14 @@ using UnityEngine.Audio;
 public class PersistMusic : MonoBehaviour
 {
     [Header("Audio")]
-    [SerializeField] AudioSource src;                // auto-filled
-    [SerializeField] AudioClip musicClip;            // drag your BGM here (optional if already on AudioSource)
-    [SerializeField] AudioMixerGroup musicGroup;     // drag MainAudioMixer ▸ Music
+    [SerializeField] AudioSource src;                
+    [SerializeField] AudioClip musicClip;            
+    [SerializeField] AudioMixerGroup musicGroup;     
     [SerializeField] bool playOnStart = true;
 
     void Awake()
     {
-        // Keep only one
+       
         var others = FindObjectsOfType<PersistMusic>();
         if (others.Length > 1 && others[0] != this)
         {
@@ -21,7 +21,7 @@ public class PersistMusic : MonoBehaviour
         }
         DontDestroyOnLoad(gameObject);
 
-        // Ensure AudioSource exists and is configured
+        
         if (!src) src = GetComponent<AudioSource>();
         if (!src) src = gameObject.AddComponent<AudioSource>();
 
@@ -35,7 +35,7 @@ public class PersistMusic : MonoBehaviour
         if (playOnStart && src.clip && !src.isPlaying) src.Play();
     }
 
-    // Optional helpers
+    
     public void SetClipAndPlay(AudioClip clip)
     {
         if (!src) return;

@@ -3,8 +3,8 @@ using UnityEngine;
 public class BasketController : MonoBehaviour
 {
     [SerializeField] Camera cam;
-    [SerializeField] float keyboardSpeed = 10f;   // for Editor testing
-    [SerializeField] float xClamp = 7.5f;         // keep inside screen
+    [SerializeField] float keyboardSpeed = 10f;   
+    [SerializeField] float xClamp = 7.5f;         
 
     float fixedY;
 
@@ -16,10 +16,10 @@ public class BasketController : MonoBehaviour
 
     void Update()
     {
-        // Stop if game over (safe if GameManager not present)
+        
         if (GameManager.I != null && GameManager.I.IsGameOver()) return;
 
-        // Touch (iOS)
+       
         if (Input.touchCount > 0)
         {
             var t = Input.GetTouch(0);
@@ -28,12 +28,10 @@ public class BasketController : MonoBehaviour
             return;
         }
 
-        // --- Keyboard/Mouse (Editor) ---
-
-        // 1) Old Input Manager axis (works if Active Input Handling includes Old)
+        
         float h = Input.GetAxisRaw("Horizontal");
 
-        // 2) Fallback: direct KeyCode check (works regardless of input system)
+        
         if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))  h = -1f;
         if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) h =  1f;
 

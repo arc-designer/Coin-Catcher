@@ -3,14 +3,14 @@ using UnityEngine.Audio;
 
 public class SFXManager : MonoBehaviour
 {
-    public static SFXManager instance;          // call with SFXManager.instance.PlayCoinHit();
+    public static SFXManager instance;         
 
     [Header("Mixer Routing (optional but recommended)")]
-    [SerializeField] AudioMixerGroup sfxGroup;  // drag MainAudioMixer ▸ SFX here
+    [SerializeField] AudioMixerGroup sfxGroup;  
 
     [Header("Audio Sources (auto-created if left empty)")]
-    public AudioSource bombSource;              // will be created if null
-    public AudioSource coinSource;              // will be created if null
+    public AudioSource bombSource;              
+    public AudioSource coinSource;              
 
     [Header("Clips (use if your sources don't already have clips)")]
     public AudioClip bombClip;
@@ -18,7 +18,7 @@ public class SFXManager : MonoBehaviour
 
     void Awake()
     {
-        // Singleton + persist
+        
         if (instance == null)
         {
             instance = this;
@@ -30,7 +30,7 @@ public class SFXManager : MonoBehaviour
             return;
         }
 
-        // Ensure sources exist and are configured
+       
         if (!bombSource) bombSource = gameObject.AddComponent<AudioSource>();
         if (!coinSource) coinSource = gameObject.AddComponent<AudioSource>();
 

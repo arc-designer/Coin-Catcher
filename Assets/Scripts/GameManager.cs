@@ -11,8 +11,8 @@ public class GameManager : MonoBehaviour
     float timeLeft;
 
     [Header("UI")]
-    [SerializeField] TMP_Text scoreText;   // Drag ScoreText here (auto-found if null)
-    [SerializeField] TMP_Text timerText;   // Drag TimerText here (auto-found if null)
+    [SerializeField] TMP_Text scoreText;   
+    [SerializeField] TMP_Text timerText;   
 
     [Header("Scenes")]
     [SerializeField] string gameOverSceneName = "GameOver";
@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        // Auto-find TMP fields if not assigned
+       
         if (!scoreText)
         {
             var go = GameObject.Find("ScoreText");
@@ -75,20 +75,20 @@ public class GameManager : MonoBehaviour
         if (timeLeft <= 0f) TriggerGameOver();
     }
 
-    /// <summary>Call this from Bomb.cs when it hits the basket.</summary>
+    
     public void TriggerGameOver()
     {
         if (isGameOver) return;
         isGameOver = true;
 
         PlayerPrefs.SetInt("FinalScore", score);
-        // Debug.Log($"GAME OVER | Final Score = {score}");
+        
 
-        // Make sure the GameOver scene is added to Build Settings
+       
         SceneManager.LoadScene(gameOverSceneName);
     }
 
-    // ---- UI helpers ----
+    
     void UpdateScoreUI()
     {
         if (scoreText) scoreText.text = $"Score: {score}";
@@ -99,7 +99,7 @@ public class GameManager : MonoBehaviour
         if (timerText) timerText.text = Mathf.CeilToInt(timeLeft).ToString();
     }
 
-    // ---- Added (for BasketController) ----
+    
     public bool IsGameOver()
     {
         return isGameOver;

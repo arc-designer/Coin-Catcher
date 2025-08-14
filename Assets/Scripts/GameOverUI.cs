@@ -5,7 +5,7 @@ using TMPro;
 public class GameOverUI : MonoBehaviour
 {
     [SerializeField] TMP_Text finalScoreText;
-    [SerializeField] string gameSceneName = "Game";      // change if your game scene has a different name
+    [SerializeField] string gameSceneName = "Game";      
     [SerializeField] string mainMenuSceneName = "MainMenu";
 
     void Start()
